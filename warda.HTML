@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Happy Birthday — Warda</title>
+<link rel="icon" type="image/png" href="w.png?v=1" sizes="32x32">
 <style>
   :root{
     --bg1:#0f0c29; --bg2:#302b63; --bg3:#24243e;
     --accent:#ff8ab5; --accent2:#ffd166; --glass:rgba(255,255,255,.12);
     --text:#ffffff; --choco:#6b3f22;
   }
-  /* خلفية متحركة فخمة */
   body{
     margin:0; min-height:100vh; color:var(--text);
     font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
@@ -26,7 +26,6 @@
     100%{background-position:0% 50%}
   }
 
-  /* نجوم خفيفة بالخلف */
   .stars { position: fixed; inset:0; pointer-events:none; }
   .stars span{
     position:absolute; width:2px; height:2px; background:#fff9;
@@ -38,7 +37,7 @@
     50%{opacity:1; transform:scale(1.2)}
   }
 
-  /* البطاقة الزجاجية */
+  /*هبة حمبووك متخربيش هنا بالضبط كي زقيتيها لفوق 🙏*/
   .card{
     position:relative; width:min(880px,92vw);
     background: backdrop-filter(saturate(160%) blur(14px));
@@ -49,7 +48,7 @@
                 inset 0 0 0 1px rgba(255,255,255,.08);
     overflow:hidden;
   }
-  /* زخارف */
+ 
   .card::before,.card::after{
     content:""; position:absolute; border-radius:50%; filter:blur(40px); opacity:.4;
   }
@@ -60,7 +59,7 @@
   @keyframes float1{ 50%{transform:translate(12px,8px)} }
   @keyframes float2{ 50%{transform:translate(-10px,-6px)} }
 
-  /* الصورة */
+  
   .photo-wrap{
     display:flex; justify-content:center; margin-top:8px; margin-bottom:20px;
   }
@@ -74,7 +73,7 @@
   @keyframes popIn{ from{opacity:0; transform:scale(.9) translateY(10px)} to{opacity:1; transform:none} }
   @keyframes floatY{ 50%{ transform: translateY(-8px)} }
 
-  /* العنوان */
+ 
   .title{
     margin:10px 10px 22px;
     font-weight:800; letter-spacing:.06em;
@@ -86,7 +85,7 @@
   }
   @keyframes glow{ 50%{ text-shadow: 0 2px 0 rgba(255,255,255,.7), 0 0 32px #ffbbdd66 } }
 
-  /* السطر الثاني */
+  
   .subtitle{
     text-align:center;
     font-size: clamp(16px, 2.8vw, 22px);
@@ -97,7 +96,7 @@
   }
   @keyframes fadeSlide{ from{opacity:0; transform: translateY(8px)} to{opacity:1; transform:none} }
 
-  /* أزرار */
+  
   .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .btn{
     appearance:none; border:none; border-radius:12px; padding:12px 18px;
@@ -109,18 +108,18 @@
   .btn:hover{ transform: translateY(-2px); box-shadow:0 12px 26px rgba(0,0,0,.3) }
   .btn:active{ transform: translateY(0) scale(.98) }
 
-  /* كونفيتي */
+ 
   .confetti{ position:fixed; inset:0; pointer-events:none; }
 </style>
 </head>
 <body>
 
-<!-- نجوم صغيرة -->
+
 <div class="stars" aria-hidden="true"></div>
 
 <main class="card" role="main" aria-label="Birthday card for Warda">
   <div class="photo-wrap">
-    <!-- غيّري اسم الملف لو صورتك باسم مختلف -->
+   
     <img src="w.jpg" alt="Birthday Girl" class="photo" />
   </div>
 
@@ -136,7 +135,7 @@
 <canvas class="confetti" id="canvas"></canvas>
 
 <script>
-/* نجوم موزّعة عشوائيًا */
+
 (function makeStars(){
   const layer=document.querySelector('.stars');
   const n=70;
@@ -150,7 +149,7 @@
   }
 })();
 
-/* كونفيتي بسيط */
+
 (function confettiInit(){
   const canvas=document.getElementById('canvas');
   const ctx=canvas.getContext('2d');
@@ -198,12 +197,12 @@
   }
 
   document.getElementById('confetti').addEventListener('click', startOnce);
-  // تشغيل تلقائي أول مرة
+
   setTimeout(startOnce, 600);
 
-  // زر إعادة
+ 
   document.getElementById('replay').addEventListener('click', ()=>{
-    // رجّة خفيفة للصورة والنص
+    
     document.querySelector('.photo').animate([
       { transform:'translateY(0)' }, { transform:'translateY(-10px)' }, { transform:'translateY(0)' }
     ], { duration:600, easing:'ease-in-out' });
@@ -218,3 +217,4 @@
 </script>
 </body>
 </html>
+
